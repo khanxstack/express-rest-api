@@ -1,62 +1,88 @@
-# Day 14 – Introduction to Databases (MySQL vs MongoDB) & Setup
+# Day 15 – CRUD Operations with MongoDB (Mongoose In-Depth)
 
-## Project Overview
-
-A REST API built using Node.js, Express.js, MongoDB Atlas and Mongoose. This project demonstrates database connectivity, MongoDB schemas and CRUD operations for Users and Products.
+## Overview
+A REST API built using Node.js, Express.js, MongoDB Atlas, and Mongoose. This project demonstrates CRUD operations, schema validation, query filtering, and MongoDB aggregation.
 
 ## Technologies Used
-
 - Node.js
 - Express.js
 - MongoDB Atlas
 - Mongoose
 - dotenv
-- JavaScript
-- PowerShell for API testing
 
-## Project Structure
+## Features
 
-```text
-Day-13 rest-api/
-│
-├── models/
-│   ├── User.js
-│   └── Product.js
-│
-├── node_modules/
-├── .env
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── README.md
-└── server.js
-```
+### User Management
+- Create, retrieve, update, and delete users.
+- Search users using query filters.
+- Filter users by age and active status.
+- Update users by ID or email.
+- Update multiple users using `updateMany()`.
+- Delete multiple users using `deleteMany()`.
+- Assign admin and user roles.
+- Retrieve all admin users.
+- Calculate average user age.
 
-## Database Configuration
+### Product Management
+- Create products.
+- Retrieve all products or a product by ID.
+- Update product details.
+- Delete products.
 
-MongoDB Atlas is used as the cloud database.
+### Mongoose Validation
+- Required fields.
+- Minimum and maximum age.
+- Email format validation.
+- Allowed user roles using enum.
+- Minimum product price and stock values.
 
-Environment variables are configured in `.env`:
+## API Endpoints
 
-```env
-MONGO_URI=your_mongodb_connection_string
-PORT=3000
-```
+### Users
 
-**Note:** The `.env` file is excluded from GitHub to protect database credentials.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/users` | Create user |
+| GET | `/users` | Get all users |
+| GET | `/users/:id` | Get user by ID |
+| PUT | `/users/:id` | Update user |
+| DELETE | `/users/:id` | Delete user |
+| GET | `/users/search` | Search users |
+| GET | `/users/adults` | Get adults |
+| GET | `/users/under-25` | Get users under 25 |
+| GET | `/users/age-range` | Filter by age range |
+| GET | `/users/aman-neha` | Filter by name |
+| GET | `/users/by-email/:email` | Find by email |
+| GET | `/users/emails` | Get user emails |
+| GET | `/users/age/:min` | Filter by minimum age |
+| GET | `/users/active` | Get active users |
+| GET | `/users/admins` | Get admin users |
+| GET | `/users/average-age` | Calculate average age |
+| PUT | `/users/update-by-email/:email` | Update by email |
+| PUT | `/users/increase-all-ages` | Increase all ages |
+| DELETE | `/users/delete-older-than/:age` | Delete users above age |
+
+### Products
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/products` | Create product |
+| GET | `/products` | Get all products |
+| GET | `/products/:id` | Get product by ID |
+| PUT | `/products/:id` | Update product |
+| DELETE | `/products/:id` | Delete product |
 
 ## Installation
-
-Install dependencies:
 
 ```bash
 npm install
 ```
 
-Required packages:
+Create a `.env` file:
 
-```bash
-npm install express mongoose dotenv
+```env
+PORT=3000
+MONGO_URI=your_mongodb_connection_string
 ```
 
 Start the server:
@@ -65,70 +91,17 @@ Start the server:
 node server.js
 ```
 
-Server URL:
+Server runs at `http://localhost:3000`.
 
-```text
-http://localhost:3000
-```
-
-## User API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/users` | Create a user |
-| GET | `/users` | Get all users |
-| GET | `/users/:id` | Get user by ID |
-| PUT | `/users/:id` | Update a user |
-| DELETE | `/users/:id` | Delete a user |
-| GET | `/users/search?name=Rahul` | Search users by name |
-| GET | `/users/adults` | Get adult users |
-| GET | `/users/emails` | Get user emails |
-| GET | `/users/age/:min` | Get users older than a given age |
-| GET | `/users/active` | Get active users |
-
-## Product API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/products` | Create a product |
-| GET | `/products` | Get all products |
-| PUT | `/products/:id` | Update a product |
-| DELETE | `/products/:id` | Delete a product |
-
-## Database Models
-
-### User Model
-
-- name – String
-- email – String
-- age – Number
-- isActive – Boolean (default: true)
-
-### Product Model
-
-- name – String
-- price – Number
-- category – String
-
-## Assignments Completed
-
-1. Created a Product model using Mongoose.
-2. Implemented Product CRUD operations.
-3. Added and tested the `isActive` Boolean field.
-4. Implemented an API to retrieve active users.
-5. Implemented age-based filtering using MongoDB query operators.
-6. Connected the Express REST API to MongoDB Atlas.
-
-## Testing Results
-
-- User CREATE, READ, UPDATE and DELETE – Successful.
-- Product CREATE, READ, UPDATE and DELETE – Successful.
-- Active user filtering – Successful.
-- Age-based filtering – Successful.
-- MongoDB Atlas connection – Successful.
+## Learning Outcomes
+- Designed Mongoose schemas and models.
+- Implemented CRUD operations.
+- Practised MongoDB query operators.
+- Applied schema validation.
+- Used `findByIdAndUpdate()`, `findOneAndUpdate()`, `updateMany()`, and `deleteMany()`.
+- Worked with MongoDB aggregation.
 
 ## Author
+Ghulam Mohammed Khan Asim
 
-**Ghulam Mohammed Khan Asim**
-
-GitHub: [@khanxstack](https://github.com/khanxstack)
+GitHub: https://github.com/khanxstack
